@@ -1,0 +1,17 @@
+{
+  "version": "5",
+  "remote": {
+    "https://deno.land/std@0.203.0/dotenv/load.ts": "0636983549b98f29ab75c9a22a42d9723f0a389ece5498fe971e7bb2556a12e2",
+    "https://deno.land/std@0.203.0/dotenv/mod.ts": "1da8c6d0e7f7d8a5c2b19400b763bc11739df24acec235dda7ea2cfd3d300057"
+  },
+  "workspace": {
+    "packageJson": {
+      "dependencies": [
+        "npm:@anthropic-ai/sdk@~0.86.1",
+        "npm:cors@^2.8.6",
+        "npm:dotenv@^17.4.1",
+        "npm:express@^5.2.1"
+      ]
+    }
+  }
+}

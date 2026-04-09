@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QC Agent — AI Quality Control Generator</title>
+  <meta name="description" content="AI-powered Quality Control documentation generator for medical devices and manufacturing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⚙️</span>
+        <span class="logo-text">QC<span class="accent">Agent</span></span>
+      </div>
+      <div class="header-badge">
+        <span class="badge-dot"></span>
+        Powered by AI · Free · No key needed
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="main">
+    <!-- Hero -->
+    <section class="hero">
+      <h1 class="hero-title">
+        AI-Powered<br />
+        <span class="gradient-text">Quality Control</span><br />
+        Documentation
+      </h1>
+      <p class="hero-subtitle">
+        Generate comprehensive QC procedures, inspection checklists, and testing protocols — instantly.
+      </p>
+    </section>
+
+    <!-- Form Card -->
+    <section class="card form-card">
+      <div class="card-header">
+        <h2 class="card-title">📋 Product Configuration</h2>
+        <p class="card-subtitle">Fill in your product details to generate QC documentation</p>
+      </div>
+
+      <form id="qcForm" class="form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="productName">Product Name</label>
+            <input type="text" id="productName" value="Smart Insulin Pump v2" placeholder="e.g. Smart Insulin Pump v2" />
+          </div>
+
+          <div class="form-group">
+            <label for="industry">Industry</label>
+            <input type="text" id="industry" value="Medical devices" placeholder="e.g. Medical devices" />
+          </div>
+
+          <div class="form-group full">
+            <label for="specifications">Specifications</label>
+            <input type="text" id="specifications" value="Wearable, Bluetooth, 3ml reservoir, Class II FDA" placeholder="e.g. Wearable, Bluetooth, 3ml reservoir" />
+          </div>
+
+          <div class="form-group">
+            <label for="manufacturing">Manufacturing Type</label>
+            <input type="text" id="manufacturing" value="Batch manufacturing" placeholder="e.g. Batch manufacturing" />
+          </div>
+
+          <div class="form-group">
+            <label for="standards">Regulatory Standards</label>
+            <input type="text" id="standards" value="ISO 13485, FDA 21 CFR Part 820, ISO 14971" placeholder="Comma-separated standards" />
+          </div>
+
+          <div class="form-group">
+            <label for="documents">Documents to Generate</label>
+            <input type="text" id="documents" value="QC procedure, Inspection checklist, Testing protocol" placeholder="Comma-separated document types" />
+          </div>
+
+          <div class="form-group">
+            <label for="riskFocus">Risk Focus Areas</label>
+            <input type="text" id="riskFocus" value="Sterility of reservoir, dosage accuracy ±2%, wireless interference" placeholder="Key risk areas to address" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-generate" id="generateBtn">
+          <span class="btn-icon">✨</span>
+          <span class="btn-text">Generate QC Documentation</span>
+          <span class="btn-spinner" id="spinner" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            </svg>
+          </span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Output Card -->
+    <section class="card output-card" id="outputCard" hidden>
+      <div class="card-header output-header">
+        <div>
+          <h2 class="card-title">📄 Generated Documentation</h2>
+          <p class="card-subtitle" id="outputMeta"></p>
+        </div>
+        <div class="output-actions">
+          <button class="btn-icon-sm" id="copyBtn" title="Copy to clipboard">📋 Copy</button>
+          <button class="btn-icon-sm" id="downloadBtn" title="Download as Markdown">⬇️ Download</button>
+        </div>
+      </div>
+      <div class="output-body" id="outputBody"></div>
+    </section>
+
+    <!-- Error Card -->
+    <section class="card error-card" id="errorCard" hidden>
+      <p class="error-msg" id="errorMsg"></p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Built with <span class="accent">QC Agent</span> · AI via Pollinations.ai · Free &amp; Open</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
