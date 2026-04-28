@@ -1,5 +1,5 @@
 // server.js — Express backend for QC Agent Web App
-// Uses Pollinations.ai (free, no API key required)
+// Uses Pollinations.ai (FREE — no API key needed)
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
@@ -26,7 +26,9 @@ app.post("/api/generate", async (req, res) => {
         riskFocus = "Sterility of reservoir, dosage accuracy ±2%, wireless interference",
     } = req.body;
 
-    const prompt = `You are a senior quality management expert. Generate comprehensive quality control procedures for this product.
+    const fullPrompt = `You are a senior quality management expert specializing in medical device QC documentation. Format your responses clearly using markdown.
+
+You are a senior quality management expert. Generate comprehensive quality control procedures for this product.
 
 Product: ${name}
 Industry: ${industry}
@@ -46,35 +48,24 @@ Generate each requested document with:
 Use markdown formatting with ## headings for each document. Be specific and actionable.`;
 
     try {
-        if (!process.env.OPENAI_API_KEY) {
-            return res.status(500).json({ error: "Missing OPENAI_API_KEY in environment variables." });
-        }
-
-        const openAiRes = await fetch("https://api.openai.com/v1/chat/completions", {
+        const response = await fetch("https://text.pollinations.ai/", {
             method: "POST",
-            headers: { 
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${process.env.OPENAI_API_KEY}`
-            },
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-                model: "gpt-3.5-turbo",
                 messages: [
-                    {
-                        role: "system",
-                        content: "You are a senior quality management expert specializing in medical device QC documentation. Format your responses clearly using markdown.",
-                    },
-                    { role: "user", content: prompt },
+                    { role: "user", content: fullPrompt }
                 ],
+                model: "openai",
+                seed: 42,
+                private: true
             }),
         });
 
-        if (!openAiRes.ok) {
-            const errText = await openAiRes.text();
-            return res.status(502).json({ error: `OpenAI API error: ${openAiRes.status}`, detail: errText });
+        if (!response.ok) {
+            throw new Error(`Pollinations.ai error: ${response.status} ${response.statusText}`);
         }
 
-        const data = await openAiRes.json();
-        const text = data.choices[0].message.content;
+        const text = await response.text();
         res.json({ success: true, result: text });
     } catch (err) {
         res.status(500).json({ error: err.message || "Internal server error" });
@@ -82,10 +73,12 @@ Use markdown formatting with ## headings for each document. Be specific and acti
 });
 
 // GET /api/health
-app.get("/api/health", (_req, res) => res.json({ status: "ok", version: "1.0.0" }));
+app.get("/api/health", (_req, res) => res.json({ status: "ok", version: "1.0.0", provider: "pollinations.ai" }));
 
 app.listen(PORT, () => {
     console.log(`\n🚀 QC Agent Server running at http://localhost:${PORT}`);
     console.log(`   API: http://localhost:${PORT}/api/generate`);
-    console.log(`   Powered by OpenAI\n`);
+    console.log(`   Powered by Pollinations.ai (FREE, no API key needed)\n`);
 });
+//endregion
+app
